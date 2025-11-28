@@ -1838,7 +1838,8 @@ const Dashboard = () => {
 
   useEffect(() => {
   async function loadComplaints() {
-    const res = await fetch("http://localhost:5000/complaints");
+    // const res = await fetch("http://localhost:5000/complaints");
+     const res = await fetch("https://constituency-comps-api.onrender.com/complaints");
     const data = await res.json();
     setComplaints(data);
   }
