@@ -1789,7 +1789,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { enhancedData } from './dashboardData';
-import { socket } from "./socket";
+// import { socket } from "./socket";
 
 import {
   Chart as ChartJS,
@@ -1845,16 +1845,19 @@ const Dashboard = () => {
   }
 
   loadComplaints();
+   const interval = setInterval(loadComplaints, 5000);
+
+  return () => clearInterval(interval);
 }, []);
 
-  useEffect(() => {
-  socket.on("new_complaint", (complaint) => {
-    console.log("🚨 NEW COMPLAINT RECEIVED: ", complaint);
-    setComplaints((prev) => [complaint, ...prev]);
-  });
+//   useEffect(() => {
+//   socket.on("new_complaint", (complaint) => {
+//     console.log("🚨 NEW COMPLAINT RECEIVED: ", complaint);
+//     setComplaints((prev) => [complaint, ...prev]);
+//   });
 
-  return () => socket.off("new_complaint");
-}, []);
+//   return () => socket.off("new_complaint");
+// }, []);
 
 
 
